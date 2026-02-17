@@ -1,50 +1,76 @@
-# React + TypeScript + Vite
+# 捉鸡麻将助手
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+贵州捉鸡麻将实时辅助工具，帮助玩家记录牌局、分析手牌、给出出牌建议。
 
-Currently, two official plugins are available:
+## 功能
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+### 核心玩法
+- **手牌管理** — 设置初始13张手牌，摸牌/出牌全流程跟踪
+- **对手记录** — 记录其他三家的出牌、碰、杠操作，自动轮转下一个出牌玩家
+- **实时提示** — 自动检测可碰/可杠/可胡/可报听，一键操作
+- **出牌建议** — 综合进攻（听牌潜力）和防守（点炮风险）的评分排序，推荐最优出牌
 
-## Expanding the ESLint configuration
+### 鸡牌系统
+- **主鸡（翻鸡）** — 胡牌后翻牌墙末尾牌，该牌+1为鸡（9绕回1）。游戏中未知，按概率计算
+- **滚滚鸡** — 场上每次杠翻一张牌，+1为鸡。已知牌，用户手动输入
+- **幺鸡（1条）** — 永远是鸡，每张算3只
+- **金鸡** — 翻到9时对应的1为金鸡，每张算6只
+- **黑八（8筒）** — 可选玩法，开启后8筒永远是鸡（3只），翻到7筒时为金鸡（6只）
+- **满堂鸡** — 所有牌都算鸡，打出去也算，不影响出牌决策
+- **包牌风险** — 出牌建议中标注幺鸡/黑八的包牌风险，影响出牌评分
 
-If you are developing a production application, we recommend updating the configuration to enable type aware lint rules:
+### 其他
+- **报听** — 起手或摸打一张后听牌可报听（10倍）
+- **向听分析** — 实时显示距离听牌的步数
+- **安全度分析** — 根据对手堂子推算各牌点炮风险
+- **设置持久化** — 规则设置自动缓存到 localStorage
 
-- Configure the top-level `parserOptions` property like this:
+## 技术栈
 
-```js
-export default tseslint.config({
-  languageOptions: {
-    // other options...
-    parserOptions: {
-      project: ['./tsconfig.node.json', './tsconfig.app.json'],
-      tsconfigRootDir: import.meta.dirname,
-    },
-  },
-})
+- React 18 + TypeScript
+- Vite
+- 纯前端，无后端依赖
+
+## 项目结构
+
+```
+src/
+├── types/majiang.ts        # 类型定义（牌编码、碰杠、胡牌牌型、游戏状态等）
+├── core/
+│   ├── tiles.ts            # 牌工具函数 + 鸡牌分析
+│   ├── shanten.ts          # 向听数计算、听牌分析
+│   ├── winning.ts          # 胡牌判定
+│   ├── safety.ts           # 安全度/点炮风险分析
+│   └── advisor.ts          # 综合出牌建议（进攻+防守+鸡因子）
+├── hooks/
+│   └── useGameState.ts     # 游戏状态管理 Hook
+├── components/
+│   ├── ActionPanel.tsx     # 操作面板（摸牌、对手操作、翻鸡）
+│   ├── HintPanel.tsx       # 实时提示面板
+│   ├── HandDisplay.tsx     # 手牌展示
+│   ├── Recommendation.tsx  # 出牌建议展示
+│   ├── PlayerZone.tsx      # 对手堂子区域
+│   ├── TileSelector.tsx    # 选牌器
+│   ├── TileButton.tsx      # 单张牌按钮
+│   └── Settings.tsx        # 规则设置
+└── App.tsx                 # 主界面
 ```
 
-- Replace `tseslint.configs.recommended` to `tseslint.configs.recommendedTypeChecked` or `tseslint.configs.strictTypeChecked`
-- Optionally add `...tseslint.configs.stylisticTypeChecked`
-- Install [eslint-plugin-react](https://github.com/jsx-eslint/eslint-plugin-react) and update the config:
+## 牌编码规则
 
-```js
-// eslint.config.js
-import react from 'eslint-plugin-react'
+| 花色 | 编码范围 | 示例            |
+|------|----------|-----------------|
+| 万子 | 1-9      | 1万=1, 9万=9    |
+| 条子 | 11-19    | 1条=11, 5条=15  |
+| 筒子 | 21-29    | 1筒=21, 8筒=28  |
 
-export default tseslint.config({
-  // Set the react version
-  settings: { react: { version: '18.3' } },
-  plugins: {
-    // Add the react plugin
-    react,
-  },
-  rules: {
-    // other rules...
-    // Enable its recommended rules
-    ...react.configs.recommended.rules,
-    ...react.configs['jsx-runtime'].rules,
-  },
-})
+每种牌4张，共108张（无风牌、花牌）。
+
+## 开发
+
+```bash
+pnpm install
+pnpm dev        # 启动开发服务器
+pnpm build      # 构建生产版本
+pnpm preview    # 预览生产构建
 ```
