@@ -6,7 +6,7 @@
  * 2. 七对：7个对子
  * 3. 龙七对：7个对子中有一个四张（龙）
  */
-import { type TileCode, type Meld, MeldType, WinType, WinTypeMultiplier } from '../types/majiang';
+import { type TileCode, type Meld, WinType, WinTypeMultiplier } from '../types/majiang';
 import { getSuit, getValue, countTiles } from './tiles';
 
 /**
@@ -62,7 +62,7 @@ export function isQingYiSe(tiles: TileCode[], melds: Meld[]): boolean {
 /**
  * 检查是否大对子（碰碰胡：所有面子都是刻子/杠，无顺子）
  */
-export function isDaDuiZi(tiles: TileCode[], melds: Meld[]): boolean {
+export function isDaDuiZi(tiles: TileCode[], _melds: Meld[]): boolean {
   // 已碰杠的都是刻子/杠，满足条件
   // 手中的牌也必须全是刻子+1对
   const counts = countTiles(tiles);

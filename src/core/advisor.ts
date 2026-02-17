@@ -13,7 +13,7 @@ import {
   WinTypeMultiplier,
   WinTypeName,
 } from '../types/majiang';
-import { sortTiles, tileShortName, getRemainingCounts, collectVisibleTiles, analyzeChickens, YAOJI_TILE, HEIBA_TILE } from './tiles';
+import { tileShortName, getRemainingCounts, collectVisibleTiles, analyzeChickens } from './tiles';
 import { analyzeDiscards } from './shanten';
 import { analyzeHandSafety } from './safety';
 import { checkWin } from './winning';
@@ -64,11 +64,6 @@ export function getDiscardAdvice(
   const chickenAnalysis = settings.zhuoji
     ? analyzeChickens(handTiles, melds, remaining, revealedChickenTiles, settings)
     : null;
-
-  // 对手是否有豆（影响他们能否平胡）
-  const opponentsHaveDou = opponents.some(opp =>
-    opp.melds.some(m => m.type !== 'peng')
-  );
 
   // 为每张牌打分
   const advices: DiscardAdvice[] = [];

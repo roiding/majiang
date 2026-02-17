@@ -3,7 +3,7 @@
  */
 import React from 'react';
 import { type TileCode, type Meld, MeldType } from '../types/majiang';
-import { tileShortName } from '../core/tiles';
+
 import { TileButton } from './TileButton';
 
 interface HandDisplayProps {

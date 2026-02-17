@@ -4,7 +4,6 @@
 import React from 'react';
 import { type TileCode, Suit } from '../types/majiang';
 import { getSuit, getValue } from '../core/tiles';
-import { SuitName } from '../types/majiang';
 
 interface TileButtonProps {
   tile: TileCode;

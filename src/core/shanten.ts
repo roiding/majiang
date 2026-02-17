@@ -12,7 +12,7 @@
  */
 import { type TileCode, type Meld } from '../types/majiang';
 import { ALL_TILES, getSuit, getValue } from './tiles';
-import { checkWin, isStandardWin, isSevenPairs } from './winning';
+import { checkWin } from './winning';
 
 /**
  * 检查手牌是否已听牌（0向听）

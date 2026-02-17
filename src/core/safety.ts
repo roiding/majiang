@@ -3,8 +3,8 @@
  *
  * 根据其他三家的堂子、碰杠信息，评估打出某张牌被点炮的风险
  */
-import { type TileCode, type Meld, type PlayerState, MeldType, Position } from '../types/majiang';
-import { getSuit, getValue, countTiles, ALL_TILES } from './tiles';
+import { type TileCode, type PlayerState, MeldType, Position } from '../types/majiang';
+import { getSuit, getValue } from './tiles';
 
 /** 风险等级 */
 export enum RiskLevel {
@@ -44,7 +44,6 @@ export function analyzeTileSafety(
   const dangerousFor: Position[] = [];
 
   const tileRemaining = remaining.get(tile) || 0;
-  const suit = getSuit(tile);
   const val = getValue(tile);
 
   // === 安全因素 ===

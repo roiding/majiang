@@ -28,7 +28,6 @@ const HINT_STYLES: Record<HintType, { bg: string; border: string; color: string 
 
 export const HintPanel: React.FC<HintPanelProps> = ({
   hints,
-  phase,
   onPeng,
   onMingGang,
   onAnGang,

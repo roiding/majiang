@@ -2,10 +2,8 @@
  * 出牌建议展示组件
  */
 import React from 'react';
-import { type DiscardAdvice, WinTypeName } from '../types/majiang';
-import { tileShortName } from '../core/tiles';
+import { type DiscardAdvice } from '../types/majiang';
 import { TileButton } from './TileButton';
-import { RiskLevel } from '../core/safety';
 
 interface RecommendationProps {
   advice: DiscardAdvice[];

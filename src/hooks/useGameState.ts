@@ -11,8 +11,6 @@ import { useState, useCallback, useMemo } from 'react';
 import {
   type GameState,
   type PlayerState,
-  type Meld,
-  type Action,
   type Hint,
   type TileCode,
   type DiscardAdvice,
@@ -25,7 +23,7 @@ import {
   GamePhase,
   DEFAULT_SETTINGS,
 } from '../types/majiang';
-import { sortTiles, countTiles, collectVisibleTiles, getRemainingCounts, tileShortName, analyzeChickens, getChickenTile, YAOJI_TILE, HEIBA_TILE } from '../core/tiles';
+import { sortTiles, countTiles, collectVisibleTiles, getRemainingCounts, tileShortName, analyzeChickens, YAOJI_TILE, HEIBA_TILE } from '../core/tiles';
 import { getDiscardAdvice, checkCurrentWin } from '../core/advisor';
 import { checkWin } from '../core/winning';
 import { getTenpaiTiles, calculateShanten } from '../core/shanten';
@@ -177,7 +175,7 @@ function computeHints(state: GameState): Hint[] {
       for (const tile of hand) {
         if (seen.has(tile)) continue;
         seen.add(tile);
-        const afterDiscard = hand.filter((t, idx) => idx !== hand.indexOf(tile));
+        const afterDiscard = hand.filter((_t, idx) => idx !== hand.indexOf(tile));
         const tenpai = getTenpaiTiles(afterDiscard, melds, remaining);
         if (tenpai.length > 0) {
           state.canBaoTing = true;

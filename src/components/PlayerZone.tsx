@@ -3,7 +3,7 @@
  */
 import React from 'react';
 import { type PlayerState, type Meld, MeldType, Position, PositionName } from '../types/majiang';
-import { tileShortName } from '../core/tiles';
+
 import { TileButton } from './TileButton';
 
 interface PlayerZoneProps {
